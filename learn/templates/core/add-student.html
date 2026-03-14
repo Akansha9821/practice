@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+
+{% block title %}Student{% endblock title %}
+
+{% block main_content %} 
+ <section class="container">
+      <div class="row justify-content-around text-center">
+        <div class="col-sm-8 border">
+          <h3 class="my-3">CRUD PROJECT IN PYTHON DJANGO</h3>
+        </div>
+
+        <!-- Removed comma after action="" and added a submit button -->
+        <form action="" method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="hidden" name="id" value="{{ stu.id }}">
+            <input type="submit" class="btn btn-primary" value="Submit">
+        </form>
+      </div>
+    </section>
+{% endblock main_content %}
